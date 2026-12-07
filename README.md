@@ -1,101 +1,66 @@
 
 # RoboDataGate
 
-### Robotics Data Harmonization, Quality Benchmarking & Independent Release Verification
+### Robotics Data Harmonization, Quality Benchmarking & Independent Verification
 
-A research-oriented robotics data engineering framework for standardizing heterogeneous robot datasets, detecting data quality issues, evaluating validator reliability through controlled fault injection, and generating independently verifiable dataset releases.
+A robotics data engineering framework that standardizes heterogeneous robot datasets, detects data quality issues, evaluates validator reliability through controlled fault injection, and generates independently verifiable dataset releases.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-Numerical_Computing-013243?logo=numpy)
-![SciPy](https://img.shields.io/badge/SciPy-Scientific_Computing-8CAAE6?logo=scipy)
-![Pandas](https://img.shields.io/badge/Pandas-Data_Engineering-150458?logo=pandas)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas)
 ![Tests](https://img.shields.io/badge/Local_Tests-24_Passed-brightgreen)
 ![Status](https://img.shields.io/badge/Status-Research_Prototype-blue)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey)
 
----
-
-## Quick Navigation
-
-- [Overview](#overview)
-- [Problem Statement](#problem-statement)
-- [System Architecture](#system-architecture)
-- [Key Features](#key-features)
-- [Data Harmonization](#data-harmonization)
-- [Quality Validation](#quality-validation)
-- [Fault Injection](#fault-injection)
-- [Experimental Results](#experimental-results)
-- [Mathematical Foundations](#mathematical-foundations)
-- [Release Verification](#release-verification)
-- [Getting Started](#getting-started)
-- [Repository Structure](#repository-structure)
-- [Technology Stack](#technology-stack)
-- [Limitations and Future Work](#limitations-and-future-work)
+**[Architecture](#system-architecture) · [Features](#key-features) · [Results](#experimental-results) · [Quick Start](#quick-start) · [Documentation](#documentation)**
 
 ---
 
 ## Overview
 
-Robotic systems continuously generate data through sensors, actuators and control mechanisms. These datasets contain joint positions, velocities, timestamps, orientations and other measurements describing robot behaviour.
+Robotic systems generate large amounts of data through sensors, actuators and control systems. However, datasets from different robots often have inconsistent units, coordinate frames, sampling frequencies and measurement conventions.
 
-However, datasets collected from different robotic systems are not always directly compatible.
+RoboDataGate addresses these challenges through a unified data processing and quality evaluation framework.
 
-RoboDataGate provides a structured pipeline to:
+Unlike conventional data validation pipelines, it also evaluates the reliability of its own validators using controlled fault-injection experiments.
 
-- Standardize heterogeneous robotics data.
-- Maintain robot-specific configurations through an embodiment registry.
-- Detect structural, physical and statistical inconsistencies.
-- Calibrate validator thresholds using clean reference episodes.
-- Measure fault detection performance across multiple severity levels.
-- Generate reproducible, hash-manifested dataset releases.
-- Independently verify released data.
+### Project Highlights
 
-The current implementation is validated on synthetic three-joint and six-joint robot configurations.
-
-### Project at a Glance
-
-| Component | Current Implementation |
+| Component | Implementation |
 |---|---|
-| Robot configurations | 2 synthetic embodiments |
-| Quality validation | 9 episode-level statistics |
-| Fault injection | 7 controlled fault types |
-| Benchmark design | 5 severity levels per fault |
-| Experimental configurations | 70 across both embodiments |
+| Robot embodiments | 2 synthetic configurations |
+| Automated tests | 24 passed |
+| Quality statistics | 9 |
+| Fault injection techniques | 7 |
+| Fault-severity configurations | 70 |
 | Statistical evaluation | Bootstrap confidence intervals |
 | Dataset integrity | SHA-256 and Merkle trees |
-| Independent verification | Separate verification implementation |
-| Automated testing | 24 passing tests |
-| Real robotics integration | Experimental LeRobot adapter |
+| Independent release verification | 2/2 passed |
 
 ---
 
 ## Problem Statement
 
-Consider three robotic systems recording manipulation trajectories.
+Consider two robotic systems recording manipulation trajectories:
 
-| Property | Robot A | Robot B | Robot C |
-|---|---|---|---|
-| Joint position units | Degrees | Radians | Radians |
-| Position units | Metres | Centimetres | Millimetres |
-| Sampling frequency | 30 Hz | 50 Hz | 100 Hz |
-| Timestamp units | Seconds | Milliseconds | Nanoseconds |
-| Coordinate frame | World | Base | Camera |
-| Orientation convention | XYZW | WXYZ | XYZW |
+| Attribute | Robot A | Robot B |
+|---|---|---|
+| Joint angles | Degrees | Radians |
+| Position | Centimetres | Metres |
+| Sampling frequency | 30 Hz | 50 Hz |
+| Timestamp | Milliseconds | Seconds |
+| Coordinate frame | Camera | Robot base |
 
-*Illustrative example of heterogeneous robotics data.*
+*Illustrative example.*
 
-Combining these datasets without proper harmonization can introduce:
+Directly combining such datasets can introduce incorrect measurements, inconsistent trajectories and unreliable downstream evaluation.
 
-- Incorrect joint measurements.
-- Misaligned observations.
-- Inconsistent trajectories.
-- Invalid coordinate transformations.
-- Missing or duplicated frames.
-- Unreliable downstream model evaluation.
+RoboDataGate provides a structured approach to:
 
-A second challenge is determining whether the quality checks themselves are reliable.
-
-RoboDataGate addresses both problems through data standardization and experimentally evaluated validation.
+- Standardize heterogeneous measurements.
+- Identify structural and statistical inconsistencies.
+- Measure fault detection reliability.
+- Generate traceable and reproducible dataset releases.
 
 ---
 
@@ -104,23 +69,22 @@ RoboDataGate addresses both problems through data standardization and experiment
 ```mermaid
 flowchart TD
 
-    A["Source Robot Episodes"] --> B["Embodiment Registry"]
+    A["Source Robot Datasets"] --> B["Embodiment Registry"]
     B --> C["Data Harmonization"]
 
-    C --> D["Canonical Robot Representation"]
+    C --> D["Canonical Robot Episodes"]
 
     D --> E["Clean Reference Episodes"]
     D --> F["Held-out Evaluation Episodes"]
 
     E --> G["Statistical Threshold Calibration"]
-
     F --> H["Controlled Fault Injection"]
 
     G --> I["Quality Validation Engine"]
     H --> I
 
-    I --> J["Detection Benchmark"]
-    J --> K["Recall vs Severity"]
+    I --> J["Research Benchmark"]
+    J --> K["Detection vs Severity"]
     J --> L["Bootstrap Confidence Intervals"]
 
     D --> M["Dataset Release Gate"]
@@ -129,14 +93,12 @@ flowchart TD
     M -->|Accepted| N["Versioned Dataset Release"]
     M -->|Rejected| O["Exclusion Reasons"]
 
-    N --> P["SHA-256 Hash Manifest"]
-    P --> Q["Merkle Root"]
+    N --> P["SHA-256 Manifest and Merkle Root"]
+    P --> Q["Independent Verifier"]
+    N --> Q
 
-    Q --> R["Independent Verifier"]
-    N --> R
-
-    R -->|Success| S["Verified Release"]
-    R -->|Failure| T["Integrity or Quality Error"]
+    Q -->|PASS| R["Verified Dataset"]
+    Q -->|FAIL| S["Integrity or Quality Error"]
 
     classDef input fill:#1d4ed8,color:#ffffff,stroke:#1e40af
     classDef process fill:#334155,color:#ffffff,stroke:#64748b
@@ -145,246 +107,62 @@ flowchart TD
     classDef failure fill:#b91c1c,color:#ffffff,stroke:#ef4444
 
     class A,B input
-    class C,D,E,F,G,I,M,N,P,Q process
+    class C,D,E,F,G,I,M,N,P process
     class H,J,K,L research
-    class R,S success
-    class O,T failure
+    class Q,R success
+    class O,S failure
 ```
-
-### Pipeline Workflow
-
-| Stage | Responsibility |
-|---|---|
-| Ingestion | Read robot episodes and associated metadata |
-| Registry | Define robot-specific dimensions, units and limits |
-| Harmonization | Convert compatible measurements into a common representation |
-| Calibration | Estimate validator thresholds from clean reference episodes |
-| Validation | Identify suspicious or inconsistent observations |
-| Benchmarking | Evaluate detection performance using known injected faults |
-| Release | Package accepted episodes and record exclusion reasons |
-| Verification | Independently recompute integrity and quality checks |
 
 ---
 
 ## Key Features
 
-### 1. Embodiment-Aware Data Processing
+### 1. Multi-Embodiment Data Processing
 
-Different robots can have different joint configurations and measurement conventions.
-
-The embodiment registry maintains robot-specific information, including:
-
-- Joint names and dimensions.
-- Supported measurement units.
-- Joint position limits.
-- Robot configuration metadata.
-
-Currently validated configurations:
-
-| Embodiment | Description |
-|---|---|
-| `synthetic_arm3` | Synthetic three-joint robot |
-| `synthetic_arm6` | Synthetic six-joint robot |
-
-The architecture supports adding further robot configurations through YAML registry entries.
+- Robot-specific configurations through YAML registries.
+- Explicit joint mappings, dimensions, units and limits.
+- Separate experiments for synthetic three-joint and six-joint robots.
 
 ### 2. Data Harmonization
 
-The harmonization utilities provide:
-
-- Compatible measurement unit conversions.
-- Coordinate transformation operations.
-- Quaternion convention conversion.
-- Quaternion normalization.
+- Measurement unit standardization.
+- SE(3) coordinate transformation utilities.
+- Quaternion convention conversion and normalization.
 - SLERP orientation interpolation.
-- Numeric trajectory resampling.
-- Anti-alias filtering before numeric downsampling.
+- Numeric resampling with anti-alias filtering.
 
-### 3. Statistical Quality Validation
-
-Rather than relying exclusively on arbitrary thresholds, the framework estimates statistical thresholds from reference episodes.
-
-It includes:
+### 3. Statistically Calibrated Validation
 
 - Nine episode-level quality statistics.
-- Empirical quantile calibration.
-- Bonferroni allocation of the false-positive budget.
-- Held-out evaluation.
-- Automated episode acceptance and rejection.
+- Empirical quantile-based threshold calibration.
+- Bonferroni allocation across validators.
+- Separate reference and evaluation episodes.
 
-### 4. Research-Oriented Benchmarking
+### 4. Fault-Injection Benchmarking
 
-The validator is itself treated as a system that must be evaluated.
-
-The benchmarking framework supports:
-
-- Controlled synthetic fault injection.
-- Multiple fault severity levels.
-- Detection-rate estimation.
-- Bootstrap confidence intervals.
-- Cross-embodiment performance comparison.
-- Minimum detectable severity estimation over the tested grid.
-
-### 5. Reproducible Dataset Releases
-
-Each generated release contains:
-
-- Accepted robot episodes.
-- Release configuration.
-- Registry information.
-- Benchmark results.
-- Integrity hashes.
-- Merkle root.
-- Manifest and exclusion information.
-
-### 6. Independent Verification
-
-The verification module follows a separate implementation path and does not import the dataset builder.
-
-It independently checks released content, integrity metadata and quality statistics.
-
----
-
-## Data Harmonization
-
-### Unit Standardization
-
-Robot measurements may use different numerical conventions.
-
-For example:
-
-| Original measurement | Standardized measurement |
-|---|---|
-| 90 degrees | 1.5708 radians |
-| 100 centimetres | 1 metre |
-| 500 milliseconds | 0.5 seconds |
-
-The conversion must respect the physical meaning of each measurement.
-
-Angular measurements, linear displacements, normalized values and pixel coordinates cannot be treated interchangeably.
-
-### Coordinate Transformations
-
-The project contains utilities for transforming spatial points between coordinate frames.
-
-```math
-p_B = R_{BA}p_A + t_{BA}
-```
-
-Where:
-
-- `p_A` is a point expressed in frame A.
-- `p_B` is the corresponding point in frame B.
-- `R` represents rotation.
-- `t` represents translation.
-
-### Quaternion Handling
-
-Quaternion utilities support:
-
-- XYZW and WXYZ conventions.
-- Quaternion normalization.
-- Conversion between equivalent orientation representations.
-- Spherical linear interpolation.
-
-### Temporal Harmonization
-
-Different robots may record measurements at different frequencies.
-
-```text
-Robot A: 30 Hz
-Robot B: 50 Hz
-Robot C: 100 Hz
-```
-
-The harmonization utilities provide numeric resampling and interpolation, with anti-alias filtering for downsampling.
-
-These utilities form the foundation for broader real-dataset harmonization. Complete integration across real robot datasets remains an ongoing development task.
-
----
-
-## Quality Validation
-
-The framework computes nine episode-level quality statistics and compares them against calibrated thresholds.
-
-Quality checks address issues such as:
-
-- Missing or non-finite measurements.
-- Invalid joint configurations.
-- Abnormal trajectory changes.
-- Irregular timestamp intervals.
-- Missing observations.
-- Suspicious sampling behaviour.
-- Frozen or inconsistent sensor measurements.
-
-### Threshold Calibration
-
-The calibration procedure uses separate clean reference episodes.
-
-```mermaid
-flowchart LR
-
-    A["Clean Reference Episodes"] --> B["Compute Quality Statistics"]
-    B --> C["Estimate Empirical Quantiles"]
-    C --> D["Calibrated Thresholds"]
-
-    E["Unseen Episodes"] --> F["Compute Quality Statistics"]
-    F --> G["Compare Against Thresholds"]
-    D --> G
-
-    G --> H["Accept or Flag"]
-```
-
-For a total false-positive budget of 5% distributed equally across nine statistics:
-
-```math
-\alpha_i = \frac{0.05}{9} \approx 0.00556
-```
-
-For upper-tail statistics, the corresponding empirical threshold is estimated at approximately the 99.44th percentile.
-
-The actual false-positive rate is then evaluated on separate held-out synthetic episodes.
-
-Empirical quantile calibration does not guarantee the same population false-positive rate on unseen real-world data.
-
----
-
-## Fault Injection
-
-A quality validation system should be evaluated against known errors.
-
-RoboDataGate introduces controlled faults into evaluation episodes and measures whether the validation system detects them.
+Seven controlled fault types are evaluated at multiple severity levels:
 
 | Fault | Description |
 |---|---|
-| Unit scaling | Incorrect scaling of joint measurements |
-| Spike | Sudden abnormal measurement |
-| Timestamp jitter | Irregular recording intervals |
-| Dropped frames | Missing observations within a trajectory |
-| Clock drift | Progressive timing discrepancy |
-| Frozen sensor | Repeated measurements over a selected interval |
+| Unit scaling | Incorrect measurement scaling |
+| Spike | Sudden abnormal observation |
+| Jitter | Irregular timestamp intervals |
+| Dropped frames | Missing trajectory observations |
+| Clock drift | Timing discrepancy |
+| Frozen sensor | Repeated sensor measurements |
 | NaN injection | Missing numerical values |
 
-### Benchmarking Workflow
+Detection rates are evaluated with episode-level bootstrap confidence intervals.
 
-```mermaid
-flowchart LR
+### 5. Independent Release Verification
 
-    A["Reference Trajectory"] --> B["Controlled Fault Injector"]
-    B --> C["Corrupted Trajectory"]
-    C --> D["Quality Validator"]
-    D --> E["Detected / Missed"]
-    E --> F["Detection Metrics"]
-```
+- SHA-256 hashing of logical episode content.
+- Merkle root generation.
+- Dataset manifests and exclusion records.
+- Independent recomputation of integrity and quality checks.
+- Tampering detection.
 
-Each fault is evaluated at five configured severity levels.
-
-This allows the framework to investigate:
-
-- Which faults are detected reliably?
-- How does detection change with fault severity?
-- Which small faults are difficult to distinguish from clean behaviour?
-- How does performance differ across robot configurations?
+The verifier uses a separate implementation without importing the dataset builder.
 
 ---
 
@@ -392,15 +170,13 @@ This allows the framework to investigate:
 
 The following results were obtained from local execution of the synthetic benchmark on Windows.
 
-### Execution Summary
+### Validation Summary
 
 | Experiment | Result |
 |---|---|
 | Automated test suite | 24/24 passed |
 | Six-joint robot experiment | Passed |
 | Three-joint robot experiment | Passed |
-| Six-joint release verification | PASS |
-| Three-joint release verification | PASS |
 | Independent release verification | 2/2 passed |
 
 ### Clean-Data False-Positive Rate
@@ -410,9 +186,7 @@ The following results were obtained from local execution of the synthetic benchm
 | Six-joint robot | 5% | 1% | 0–3% |
 | Three-joint robot | 5% | 4% | 1–8% |
 
-Both observed false-positive rates were below the configured 5% target.
-
-However, the confidence interval for the three-joint configuration extends above 5%. These results should therefore be interpreted as finite-sample estimates rather than a guarantee of population-level error control.
+Both observed rates were below the configured target, although the three-joint confidence interval extends above 5%.
 
 ### Unit-Scaling Fault Detection
 
@@ -424,261 +198,86 @@ However, the confidence interval for the three-joint configuration extends above
 | 10.00× | 100% | 100% |
 | 57.2958× | 100% | 100% |
 
-### Detection Performance by Severity
-
 ```mermaid
 xychart-beta
-    title "Unit Scaling Fault Detection"
+    title "Fault Detection vs Unit-Scaling Severity"
     x-axis ["1.05x", "1.20x", "2x", "10x", "57.3x"]
     y-axis "Detection Rate (%)" 0 --> 100
     line [1, 44, 99, 100, 100]
     line [4, 31, 94, 100, 100]
 ```
 
-- First line: six-joint robot.
-- Second line: three-joint robot.
+First line: six-joint robot.  
+Second line: three-joint robot.
 
-### Selected Confidence Intervals
+### Key Findings
 
-| Fault severity | Embodiment | Detection rate | Bootstrap CI |
-|---|---|---:|---:|
-| 1.20× scaling | Six-joint | 44% | 34–53% |
-| 1.20× scaling | Three-joint | 31% | 23–40% |
-| 2.00× scaling | Six-joint | 99% | 97–100% |
-| 2.00× scaling | Three-joint | 94% | 89–98% |
+- Detection reliability increases with unit-scaling severity.
+- Small scaling faults remain difficult to distinguish from clean observations.
+- Both embodiments reach at least 90% observed detection at a tested scaling factor of 2×.
+- The six other fault types achieved 100% detection across the tested synthetic severity levels.
+- Perfect detection suggests that more challenging and realistic benchmarks are needed.
 
-### Other Synthetic Faults
+**Explore benchmark outputs:**
 
-| Fault type | Six-joint | Three-joint |
-|---|---:|---:|
-| Spike | 100% | 100% |
-| Timestamp jitter | 100% | 100% |
-| Dropped frames | 100% | 100% |
-| Clock drift | 100% | 100% |
-| Frozen sensor | 100% | 100% |
-| NaN injection | 100% | 100% |
-
-These rates apply only to the tested synthetic fault configurations.
-
-### Key Experimental Findings
-
-**Finding 1 — Detection depends on fault severity**
-
-Small unit-scaling faults were difficult to identify. Detection increased substantially as the scaling factor increased.
-
-**Finding 2 — Embodiment characteristics matter**
-
-The two synthetic robot configurations exhibited different detection rates under moderate unit-scaling faults.
-
-**Finding 3 — False-positive control matters**
-
-A validator must detect corrupted data without unnecessarily rejecting valid robot trajectories.
-
-**Finding 4 — Synthetic benchmarks have limitations**
-
-Perfect detection of several injected faults suggests that the current synthetic benchmark may be easier than real robotics data.
-
-Further evaluation should introduce more realistic noise, variable sampling behaviour and overlapping fault distributions.
-
-### Benchmark Files
-
-| Output | Link |
-|---|---|
-| Six-joint benchmark | [benchmark_arm6.csv](examples/benchmark_arm6.csv) |
-| Three-joint benchmark | [benchmark_arm3.csv](examples/benchmark_arm3.csv) |
-| Six-joint execution log | [demo_arm6.txt](examples/demo_arm6.txt) |
-| Three-joint execution log | [demo_arm3.txt](examples/demo_arm3.txt) |
+[Six-joint benchmark](examples/benchmark_arm6.csv) · [Three-joint benchmark](examples/benchmark_arm3.csv) · [Execution logs](examples/)
 
 ---
 
 ## Mathematical Foundations
 
-The project combines robotics geometry, numerical computing, probability and statistical inference.
+The framework combines robotics geometry, numerical computing and statistical evaluation.
 
-### 1. Rigid Body Transformation
+**Coordinate transformation:**
 
-A rigid transformation belongs to the special Euclidean group SE(3).
+$$
+p_B = R_{BA}p_A+t_{BA}
+$$
 
-```math
-T =
-\begin{bmatrix}
-R & t \\
-0 & 1
-\end{bmatrix}
-```
+**Bonferroni false-positive allocation:**
 
-Where:
+$$
+\alpha_i = \frac{0.05}{9}
+$$
 
-- `R` is a 3 × 3 rotation matrix.
-- `t` is a 3 × 1 translation vector.
+**Fault detection rate:**
 
-### 2. Quaternion Normalization
+$$
+Recall=\frac{TP}{TP+FN}
+$$
 
-A rotation quaternion satisfies:
-
-```math
-\|q\|_2 = 1
-```
-
-A nonzero quaternion can be normalized using:
-
-```math
-\hat{q} = \frac{q}{\|q\|_2}
-```
-
-### 3. Linear Interpolation
-
-For two measurements recorded at different timestamps:
-
-```math
-x(t)=x_0+
-\frac{t-t_0}{t_1-t_0}(x_1-x_0)
-```
-
-This provides an estimate between observed numerical measurements.
-
-Orientation interpolation is handled using SLERP rather than ordinary component-wise linear interpolation.
-
-### 4. False-Positive Rate
-
-```math
-FPR = \frac{FP}{FP+TN}
-```
-
-This measures the proportion of clean episodes incorrectly flagged by the validator.
-
-### 5. Fault Detection Rate
-
-```math
-Recall = \frac{TP}{TP+FN}
-```
-
-This measures the proportion of corrupted episodes correctly detected.
-
-### 6. Bootstrap Confidence Intervals
-
-Episode-level bootstrap resampling is used to estimate uncertainty in detection rates.
-
-The procedure:
-
-1. Resample evaluation outcomes with replacement.
-2. Recompute the detection rate.
-3. Repeat the process.
-4. Estimate interval endpoints from the bootstrap distribution.
-
-The intervals are conditional on the calibrated thresholds and the synthetic data-generating process.
-
-### 7. Minimum Detectable Severity
-
-For tested severity values, define:
-
-```math
-s^*=\min\{s:\widehat{Recall}(s)\geq 0.90\}
-```
-
-In the current benchmark, the smallest tested unit-scaling factor reaching at least 90% observed detection was 2× for both embodiments.
-
-This is a descriptive grid-based estimate, not a continuous detection boundary or statistical confidence bound.
+Additional methods include quaternion algebra, interpolation, empirical quantiles, bootstrap resampling and cryptographic hashing.
 
 ---
 
-## Release Verification
+## Technology Stack
 
-Dataset quality is not only about identifying errors before release.
-
-A released dataset must also be reproducible, traceable and independently checkable.
-
-### Release Contents
-
-```text
-releases/demo6/
-├── benchmark.csv
-├── config.json
-├── manifest.json
-├── registry.json
-└── data/
-    ├── ep00000.csv
-    ├── ep00001.csv
-    ├── ep00002.csv
-    └── ...
-```
-
-### Integrity Architecture
-
-```mermaid
-flowchart TD
-
-    A["Accepted Episodes"] --> B["Canonical Numeric Content"]
-
-    B --> C["SHA-256 Episode Hashes"]
-
-    C --> D["Merkle Tree"]
-
-    D --> E["Merkle Root"]
-
-    E --> F["Release Manifest"]
-
-    F --> G["Independent Verification"]
-
-    G --> H["Recompute Hashes"]
-    G --> I["Recompute Quality Statistics"]
-    G --> J["Check Release Metadata"]
-
-    H --> K["Verification Result"]
-    I --> K
-    J --> K
-```
-
-### Merkle Tree
-
-```mermaid
-graph TD
-
-    A["Merkle Root"] --> B["Hash H1 + H2"]
-    A --> C["Hash H3 + H4"]
-
-    B --> D["Episode Hash H1"]
-    B --> E["Episode Hash H2"]
-
-    C --> F["Episode Hash H3"]
-    C --> G["Episode Hash H4"]
-```
-
-The current implementation hashes logical episode values rather than serialized file bytes.
-
-### Independent Verifier
-
-The verifier checks:
-
-- Expected release files.
-- Dataset dimensions.
-- Logical episode hashes.
-- Registry and configuration integrity.
-- Merkle root consistency.
-- Recomputed quality statistics.
-
-The manifest is unsigned. Hash verification provides integrity checking but does not establish authenticity against an attacker capable of replacing the entire release and its metadata.
-
-See the [Manifest Specification](docs/MANIFEST_SPEC.md) for additional details.
+| Technology | Application |
+|---|---|
+| Python | Core implementation |
+| NumPy | Numerical and matrix computations |
+| Pandas | Dataset processing |
+| SciPy | Interpolation and signal processing |
+| PyYAML | Embodiment configuration |
+| Pytest | Automated testing |
+| Hypothesis | Property-based testing |
+| SHA-256 | Dataset integrity |
+| Merkle trees | Aggregated integrity verification |
+| Hugging Face Hub | Experimental dataset integration |
+| PyArrow | Optional Parquet support |
 
 ---
 
-## Getting Started
+## Quick Start
 
-### Prerequisites
-
-- Python 3.10 or above
-- pip
-- Git, if cloning the repository
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/akashsmb10/RoboDataGate.git
 cd RoboDataGate
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
@@ -696,15 +295,10 @@ Linux/macOS:
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies and run tests
 
 ```bash
 python -m pip install -e ".[dev]"
-```
-
-### 4. Run Automated Tests
-
-```bash
 python -m pytest -q
 ```
 
@@ -715,37 +309,32 @@ Verified local result:
 24 passed
 ```
 
-### 5. Run the Six-Joint Experiment
+### 4. Run the six-joint experiment
 
 ```bash
 python -m datagate.cli demo --out releases/demo6
 ```
 
-### 6. Verify the Generated Release
+### 5. Verify the generated release
 
 ```bash
 python -m datagate_verify releases/demo6
 ```
 
-Expected verification result:
+Expected output:
 
 ```text
 PASS
 ```
 
-### 7. Run the Three-Joint Experiment
+### 6. Run the three-joint experiment
 
 ```bash
 python -m datagate.cli demo --embodiment synthetic_arm3 --out releases/demo3
-```
-
-Verify the release:
-
-```bash
 python -m datagate_verify releases/demo3
 ```
 
-Run all commands from the repository root. Use fresh output directory names when repeating experiments.
+Run commands from the repository root. Use fresh output directories when repeating experiments.
 
 ---
 
@@ -753,207 +342,60 @@ Run all commands from the repository root. Use fresh output directory names when
 
 ```text
 RoboDataGate/
-│
-├── src/
-│   └── datagate/
-│       ├── adapters/
-│       │   └── lerobot.py
-│       ├── benchmark.py
-│       ├── calibrate.py
-│       ├── cli.py
-│       ├── faults.py
-│       ├── geometry.py
-│       ├── harmonize.py
-│       ├── registry.py
-│       ├── release.py
-│       ├── schema.py
-│       ├── synth.py
-│       └── validators.py
-│
-├── verify/
-│   └── datagate_verify/
-│       ├── __init__.py
-│       ├── __main__.py
-│       └── verify.py
-│
-├── registry/
-│   └── embodiments/
-│       ├── synthetic_arm3.yaml
-│       ├── synthetic_arm6.yaml
-│       └── aloha_sim.yaml
-│
-├── tests/
-│   ├── test_geometry.py
-│   ├── test_pipeline.py
-│   └── test_upgrade.py
-│
-├── examples/
-│   ├── benchmark_arm3.csv
-│   ├── benchmark_arm6.csv
-│   ├── demo_arm3.txt
-│   └── demo_arm6.txt
-│
-├── docs/
-│   ├── LIMITS.md
-│   ├── MANIFEST_SPEC.md
-│   └── ROADMAP.md
-│
+├── src/datagate/
+│   ├── adapters/       # Dataset integration
+│   ├── geometry.py     # Robotics transformations
+│   ├── harmonize.py    # Data standardization
+│   ├── registry.py     # Robot configurations
+│   ├── validators.py   # Data quality statistics
+│   ├── calibrate.py    # Threshold calibration
+│   ├── faults.py       # Controlled fault injection
+│   ├── benchmark.py    # Statistical evaluation
+│   ├── release.py      # Dataset release generation
+│   ├── schema.py       # Canonical episode format
+│   ├── synth.py        # Synthetic data generation
+│   └── cli.py          # Pipeline execution
+├── verify/             # Independent verifier
+├── registry/           # Embodiment configurations
+├── tests/              # Automated tests
+├── examples/           # Experimental results
+├── docs/               # Technical documentation
 ├── pyproject.toml
-├── Makefile
 └── README.md
 ```
 
-### Core Modules
-
-| Module | Responsibility |
-|---|---|
-| `schema.py` | Canonical episode representation |
-| `registry.py` | Embodiment configuration |
-| `geometry.py` | Rotation and transformation utilities |
-| `harmonize.py` | Unit conversion and numeric resampling |
-| `synth.py` | Synthetic robotics episode generation |
-| `validators.py` | Episode-level quality statistics |
-| `calibrate.py` | Statistical threshold calibration |
-| `faults.py` | Controlled fault injection |
-| `benchmark.py` | Detection performance evaluation |
-| `release.py` | Release construction and integrity metadata |
-| `verify.py` | Independent release verification |
-
 ---
 
-## Technology Stack
+## Limitations & Future Work
 
-| Technology | Application |
+The current implementation is a working research prototype evaluated on synthetic robot episodes.
+
+| Component | Status |
 |---|---|
-| Python | Core pipeline implementation |
-| NumPy | Matrix operations and numerical computing |
-| Pandas | Dataset processing |
-| SciPy | Interpolation, transformations and signal processing |
-| PyYAML | Embodiment registry |
-| Pytest | Automated software testing |
-| Hypothesis | Property-based mathematical testing |
-| SHA-256 | Integrity hashing |
-| Merkle Trees | Aggregated dataset integrity |
-| CSV | Default offline dataset release format |
-| PyArrow | Optional Parquet support |
-| Hugging Face Hub | Optional public robotics dataset integration |
-
----
-
-## Testing Strategy
-
-The project includes automated tests covering:
-
-- Quaternion operations.
-- Geometric transformations.
-- Numeric harmonization.
-- Validator behaviour.
-- Fault injection.
-- Statistical benchmarking.
-- Dataset release generation.
-- Integrity verification.
-- Tampering detection.
-- Cross-platform path handling.
-
-The current test suite has been executed successfully on Linux and Windows.
-
----
-
-## Real Robotics Dataset Integration
-
-An experimental local LeRobot v3 Parquet adapter is included.
-
-Optional dependencies can be installed with:
-
-```bash
-python -m pip install -e ".[hub]"
-```
-
-Potential evaluation datasets:
-
-| Dataset | Description |
-|---|---|
-| [ALOHA Sim Transfer Cube Human](https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_human) | Simulated bimanual manipulation |
-| [PushT](https://huggingface.co/datasets/lerobot/pusht) | Object-pushing demonstrations |
-
-Real-data integration requires explicit verification of:
-
-- Dataset format and revision.
-- Dataset licence.
-- Robot configuration.
-- Observation dimensions.
-- Joint mappings and units.
-- Timestamp and sampling conventions.
-
-The current adapter has not yet been validated against downloaded real dataset snapshots.
-
----
-
-## Limitations and Future Work
-
-### Current Limitations
-
-- Experimental results are based on synthetic robotics episodes.
-- The ALOHA embodiment registry is currently a placeholder.
-- Real-dataset calibration and benchmarking remain unverified.
-- Several synthetic faults are easier to detect than realistic sensor failures.
-- Bootstrap percentile intervals can become degenerate at 0% or 100% observed detection.
-- Release integrity does not establish cryptographic authenticity.
-- Physical robotic hardware and simulation-to-real validation are outside the current experimental scope.
-
-### Development Roadmap
-
-| Milestone | Status |
-|---|---|
-| Synthetic multi-embodiment pipeline | Completed |
-| Geometry and harmonization utilities | Implemented |
-| Statistical threshold calibration | Implemented |
-| Fault injection benchmarking | Completed on synthetic data |
+| Synthetic multi-embodiment experiments | Completed |
+| Fault-injection benchmarking | Completed |
 | Bootstrap uncertainty estimation | Implemented |
 | Independent release verification | Tested |
 | Windows compatibility | Verified |
-| LeRobot adapter | Experimental |
-| Real embodiment registry | Planned |
-| Real-data benchmarking | Planned |
-| DuckDB quality reporting | Planned |
-| Interactive benchmark dashboard | Planned |
+| LeRobot dataset adapter | Experimental |
+| Real robot registry entries | Pending |
+| Real-dataset benchmarking | Planned |
+| Interactive quality dashboard | Planned |
+| Physical hardware validation | Outside current scope |
+
+Synthetic results do not establish real-world robotics performance. Real LeRobot snapshots remain untested, bootstrap intervals can degenerate at extreme detection rates, and unsigned manifests provide integrity checking rather than cryptographic authenticity.
 
 ---
 
-## Documentation and Resources
+## Documentation
 
-### Project Documentation
-
-- [Technical Limitations](docs/LIMITS.md)
-- [Release Manifest Specification](docs/MANIFEST_SPEC.md)
-- [Development Roadmap](docs/ROADMAP.md)
-- [Experimental Outputs](examples/)
 - [Source Code](src/datagate/)
 - [Independent Verifier](verify/datagate_verify/)
 - [Automated Tests](tests/)
-
-### External Resources
-
-- [LeRobot](https://github.com/huggingface/lerobot)
-- [Hugging Face Robotics Datasets](https://huggingface.co/lerobot)
-- [Modern Robotics](https://modernrobotics.northwestern.edu/)
-- [NumPy Documentation](https://numpy.org/doc/)
-- [SciPy Documentation](https://docs.scipy.org/doc/scipy/)
-- [Pytest Documentation](https://docs.pytest.org/)
-
----
-
-## Applications
-
-RoboDataGate explores data engineering and evaluation problems relevant to:
-
-- Robotics dataset curation.
-- Robot learning infrastructure.
-- Manipulation trajectory quality assessment.
-- Robotics research benchmarking.
-- Sensor data validation.
-- Reproducible scientific experimentation.
-- Traceable dataset release management.
+- [Experimental Results](examples/)
+- [Manifest Specification](docs/MANIFEST_SPEC.md)
+- [Technical Limitations](docs/LIMITS.md)
+- [Development Roadmap](docs/ROADMAP.md)
 
 ---
 
@@ -963,15 +405,6 @@ RoboDataGate explores data engineering and evaluation problems relevant to:
 
 MSc Mathematics & Scientific Computing  
 National Institute of Technology, Warangal
-
-Research Interests:
-
-- Applied Machine Learning
-- Scientific Computing
-- Statistical Modelling
-- Robotics Data Engineering
-- Numerical Optimization
-- Reproducible Research
 
 [![GitHub](https://img.shields.io/badge/GitHub-akashsmb10-181717?logo=github)](https://github.com/akashsmb10)
 
