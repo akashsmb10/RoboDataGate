@@ -1,0 +1,10 @@
+# Fictional three-joint arm; not sourced hardware specifications.
+embodiment_id: synthetic_arm3
+n_joints: 3
+joint_names: [j1, j2, j3]
+joint_limits_low: [-2.0, -1.5, -2.5]
+joint_limits_high: [2.0, 1.5, 2.5]
+units: {position: rad, time: s}
+control_hz: 30
+quaternion_order: xyzw
+base_frame: base_link

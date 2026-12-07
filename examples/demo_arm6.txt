@@ -1,0 +1,42 @@
+[registry] skipped incomplete entry: /tmp/robodatagate/registry/embodiments/aloha_sim.yaml: joint_names length != n_joints; joint_limits_low length != n_joints; joint_limits_high length != n_joints
+         fault  severity validator  detection_rate  ci_low  ci_high   n
+         clean    0.0000       ANY            0.01    0.00     0.03 100
+    unit_scale    1.0500       ANY            0.01    0.00     0.03 100
+    unit_scale    1.2000       ANY            0.44    0.34     0.53 100
+    unit_scale    2.0000       ANY            0.99    0.97     1.00 100
+    unit_scale   10.0000       ANY            1.00    1.00     1.00 100
+    unit_scale   57.2958       ANY            1.00    1.00     1.00 100
+         spike    2.0000       ANY            1.00    1.00     1.00 100
+         spike    5.0000       ANY            1.00    1.00     1.00 100
+         spike   10.0000       ANY            1.00    1.00     1.00 100
+         spike   20.0000       ANY            1.00    1.00     1.00 100
+         spike   50.0000       ANY            1.00    1.00     1.00 100
+        jitter    0.0100       ANY            1.00    1.00     1.00 100
+        jitter    0.0500       ANY            1.00    1.00     1.00 100
+        jitter    0.1000       ANY            1.00    1.00     1.00 100
+        jitter    0.3000       ANY            1.00    1.00     1.00 100
+        jitter    0.6000       ANY            1.00    1.00     1.00 100
+dropped_frames    1.0000       ANY            1.00    1.00     1.00 100
+dropped_frames    2.0000       ANY            1.00    1.00     1.00 100
+dropped_frames    3.0000       ANY            1.00    1.00     1.00 100
+dropped_frames    5.0000       ANY            1.00    1.00     1.00 100
+dropped_frames   10.0000       ANY            1.00    1.00     1.00 100
+   clock_drift    0.0001       ANY            1.00    1.00     1.00 100
+   clock_drift    0.0010       ANY            1.00    1.00     1.00 100
+   clock_drift    0.0100       ANY            1.00    1.00     1.00 100
+   clock_drift    0.0500       ANY            1.00    1.00     1.00 100
+   clock_drift    0.2000       ANY            1.00    1.00     1.00 100
+ frozen_sensor    0.0200       ANY            1.00    1.00     1.00 100
+ frozen_sensor    0.0500       ANY            1.00    1.00     1.00 100
+ frozen_sensor    0.1000       ANY            1.00    1.00     1.00 100
+ frozen_sensor    0.3000       ANY            1.00    1.00     1.00 100
+ frozen_sensor    0.6000       ANY            1.00    1.00     1.00 100
+           nan    1.0000       ANY            1.00    1.00     1.00 100
+           nan    2.0000       ANY            1.00    1.00     1.00 100
+           nan    5.0000       ANY            1.00    1.00     1.00 100
+           nan   10.0000       ANY            1.00    1.00     1.00 100
+           nan   20.0000       ANY            1.00    1.00     1.00 100
+min detectable severity (>=90% detection): {'clock_drift': 0.0001, 'dropped_frames': 1.0, 'frozen_sensor': 0.02, 'jitter': 0.01, 'nan': 1.0, 'spike': 2.0, 'unit_scale': 2.0}
+release written: /tmp/rdg-final6 merkle_root: 864f159c0733ba2e ...
+verify with: PYTHONPATH=verify python -m datagate_verify /tmp/rdg-final6
+PASS

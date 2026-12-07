@@ -1,0 +1,17 @@
+[project]
+name = "robodatagate"
+version = "0.1.0"
+description = "Harmonization, fault-injection-validated quality checks and verified releases for robot datasets"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas>=1.5,<3", "pyyaml", "scipy"]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis"]
+hub = ["huggingface_hub", "pyarrow"]
+
+[tool.setuptools.packages.find]
+where = ["src", "verify"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "verify"]
+testpaths = ["tests"]

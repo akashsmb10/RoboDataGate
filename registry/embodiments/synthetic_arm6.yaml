@@ -1,0 +1,10 @@
+# Synthetic 6-joint arm used by tests and the offline demo. Not a real robot.
+embodiment_id: synthetic_arm6
+n_joints: 6
+joint_names: [j1, j2, j3, j4, j5, j6]
+joint_limits_low:  [-3.14, -2.0, -2.5, -3.14, -2.0, -3.14]
+joint_limits_high: [ 3.14,  2.0,  2.5,  3.14,  2.0,  3.14]
+units: {position: rad, time: s}
+control_hz: 50
+quaternion_order: xyzw
+base_frame: base_link

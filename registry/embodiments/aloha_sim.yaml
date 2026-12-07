@@ -1,0 +1,11 @@
+# TODO(student): fill from the real dataset's meta/info.json and the ALOHA documentation.
+# Do NOT trust these placeholder values; verify every field before use.
+embodiment_id: aloha_sim
+n_joints: 14            # TODO verify (two 6-DoF arms + two grippers?)
+joint_names: []         # TODO fill from info.json feature names
+joint_limits_low: []    # TODO source: robot model / documentation
+joint_limits_high: []   # TODO
+units: {position: rad, time: s}   # TODO verify per dimension (gripper may be normalised)
+control_hz: 50          # TODO verify from info.json fps
+quaternion_order: xyzw
+base_frame: base_link
