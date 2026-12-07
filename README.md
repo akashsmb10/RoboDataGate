@@ -12,6 +12,15 @@ A robotics data engineering framework that standardizes heterogeneous robot data
 ![Tests](https://img.shields.io/badge/Local_Tests-24_Passed-brightgreen)
 ![Status](https://img.shields.io/badge/Status-Research_Prototype-blue)
 
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-Explore_RoboDataGate-00897B?style=for-the-badge&logo=github&logoColor=white)](https://akashsmb10.github.io/RoboDataGate/)
+
+### Interactive Live Demo
+
+Explore robot embodiments, data harmonization, fault injection, statistical benchmarking and independent release verification through the interactive research dashboard.
+
+**[Launch RoboDataGate — Robotics Data Intelligence Lab](https://akashsmb10.github.io/RoboDataGate/)**
+
+
 **[Architecture](#system-architecture) · [Features](#key-features) · [Results](#experimental-results) · [Quick Start](#quick-start) · [Documentation](#documentation)**
 
 ---
